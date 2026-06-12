@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}Замовлення прийнято{% endblock %}
+
+{% block content %}
+<div class="container text-center my-5 py-5">
+    <div class="mb-4">
+        <h1 class="display-4 text-success fw-bold">Ура! Замовлення успішно створено!</h1>
+    </div>
+    
+    <div class="card mx-auto shadow-sm" style="max-width: 500px;">
+        <div class="card-body p-4">
+            <p class="lead mb-4">Ваш номер замовлення:</p>
+            <h2 class="text-primary mb-4">#{{ order.order_number }}</h2>
+            <p class="text-muted">
+                Дякуємо за покупку! Ми вже почали обробляти ваше замовлення. 
+                Лист із підтвердженням було надіслано на вашу електронну пошту.
+            </p>
+        </div>
+    </div>
+    
+    <div class="mt-5">
+        <a href="{% url 'shop:product_list' %}" class="btn btn-primary btn-lg">Повернутися до покупок</a>
+    </div>
+</div>
+{% endblock %}

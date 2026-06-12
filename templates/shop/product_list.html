@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block title %}Головна - Товари{% endblock %}
+
+{% block content %}
+<div class="row">
+    <h1 class="mb-4">Каталог товарів</h1>
+    {% for product in products %}
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            {% if product.image %}
+                <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}">
+            {% else %}
+                <div class="bg-secondary text-white text-center py-5">Немає фото</div>
+            {% endif %}
+            <div class="card-body d-flex flex-column">
+                <h5 class="card-title">{{ product.name }}</h5>
+                <p class="card-text">{{ product.description|truncatewords:15 }}</p>
+                <h4 class="mt-auto">{{ product.price }} грн</h4>
+                
+                <form action="{% url 'cart:cart_add' product.id %}" method="post" class="mt-3">
+                    {% csrf_token %}
+                    <input type="hidden" name="quantity" value="1">
+                    <button type="submit" class="btn btn-primary w-100">Додати в кошик</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+        <div class="alert alert-info">Товарів поки немає. Додайте їх через адмін-панель!</div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
